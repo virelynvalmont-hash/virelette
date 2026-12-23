@@ -1,0 +1,1420 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virelette Editing — Winter Wonderland</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #081523;
+  --bg2: #0d2032;
+  --blue: #b9d8ec;
+  --ice: #e9f5fc;
+  --muted: #91aabd;
+  --line: rgba(197,225,244,.17);
+  --glass: rgba(213,235,249,.055);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ice);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; }
+
+::selection {
+  background: #b9d8ec;
+  color: #081523;
+}
+
+/* SNOW */
+
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.flake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .55;
+  animation: snowfall linear infinite;
+  text-shadow: 0 0 9px #d9f1ff;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0,-10px,0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(55px,110vh,0) rotate(220deg);
+  }
+}
+
+/* OPENING */
+
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background:
+    radial-gradient(ellipse at center, #1b3a53 0%, #0b1d2e 48%, #06111e 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: opacity 1.2s ease, visibility 1.2s;
+}
+
+#opening.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.open-content {
+  padding: 25px;
+  animation: appear 1.5s ease;
+}
+
+.logo {
+  width: 105px;
+  height: 105px;
+  border: 1px solid rgba(224,243,255,.55);
+  border-radius: 50%;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  font-size: 49px;
+  color: white;
+  box-shadow: 0 0 35px rgba(176,219,246,.15);
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 15px rgba(176,219,246,.1); }
+  to { box-shadow: 0 0 50px rgba(176,219,246,.4); }
+}
+
+.open-content h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 10vw, 67px);
+  font-weight: 500;
+  letter-spacing: 7px;
+  margin-top: 24px;
+}
+
+.open-content p {
+  color: #a8c6d9;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-top: 8px;
+}
+
+.enter-btn {
+  margin-top: 38px;
+  padding: 13px 32px;
+  border: 1px solid rgba(220,240,255,.55);
+  background: transparent;
+  color: white;
+  letter-spacing: 3px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.enter-btn:hover {
+  background: #dceefa;
+  color: #0b2033;
+  box-shadow: 0 0 25px #b8d8ed;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* GENERAL */
+
+main {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: 1.2s ease;
+}
+
+main.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.container {
+  width: min(1080px, 90%);
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(35px, 7vw, 53px);
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.section-desc {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 550px;
+}
+
+/* NAVBAR */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7,19,31,.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar {
+  max-width: 1150px;
+  margin: auto;
+  width: 90%;
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  letter-spacing: 2px;
+}
+
+.brand span { color: var(--blue); }
+
+.nav-links {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+}
+
+.nav-links button {
+  background: none;
+  border: none;
+  color: #a9c0d1;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .3s;
+  letter-spacing: 1px;
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+  color: white;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 80% 40%, rgba(101,155,193,.16), transparent 55%),
+    linear-gradient(130deg,#0b1d2d,#102b40,#0a1928);
+}
+
+.hero::before {
+  content: "❄";
+  position: absolute;
+  right: 5%;
+  top: 8%;
+  font-size: clamp(180px,35vw,370px);
+  color: rgba(218,241,255,.045);
+  animation: rotate 40s linear infinite;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 90px 0;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(55px, 10vw, 94px);
+  line-height: .98;
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  color: var(--blue);
+  font-style: italic;
+}
+
+.hero-text {
+  max-width: 510px;
+  font-size: 13px;
+  line-height: 2;
+  color: #b1c6d6;
+}
+
+.hero-bottom {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 35px;
+}
+
+.hero-bottom button {
+  padding: 13px 24px;
+  background: #d8eafa;
+  border: 1px solid #d8eafa;
+  color: #10283b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.hero-bottom button:hover {
+  background: transparent;
+  color: white;
+}
+
+.hero-bottom span {
+  font-family: 'Cormorant Garamond',serif;
+  font-style: italic;
+  color: #a9c5d9;
+  font-size: 15px;
+}
+
+/* INTRO */
+
+.intro {
+  padding: 95px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.intro-art {
+  min-height: 300px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(180,218,244,.15), transparent 60%),
+    linear-gradient(145deg,#132d42,#091a2a);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.intro-art::before,
+.intro-art::after {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid rgba(203,230,248,.15);
+}
+
+.intro-art::after { inset: 25px; }
+
+.intro-art span {
+  font-size: 100px;
+  color: #cce6f7;
+  text-shadow: 0 0 40px rgba(183,223,249,.4);
+}
+
+.intro-text h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 45px;
+  font-weight: 500;
+  margin: 16px 0;
+}
+
+.intro-text p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.signature {
+  color: #d5eafa;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 21px;
+  font-style: italic;
+  margin-top: 25px;
+}
+
+/* OPTIONS */
+
+.options-section {
+  padding: 80px 0 100px;
+  background: linear-gradient(180deg,#0c2031,#091827);
+  border-top: 1px solid var(--line);
+}
+
+.center { text-align: center; }
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  margin-top: 45px;
+}
+
+.option {
+  position: relative;
+  min-height: 230px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  padding: 28px;
+  cursor: pointer;
+  text-align: left;
+  color: white;
+  transition: .4s;
+  overflow: hidden;
+}
+
+.option:hover {
+  transform: translateY(-8px);
+  background: rgba(185,216,236,.1);
+  border-color: rgba(185,216,236,.55);
+}
+
+.option .number {
+  font-family: 'Cormorant Garamond',serif;
+  color: #7899b1;
+  font-size: 14px;
+}
+
+.option .symbol {
+  display: block;
+  font-size: 33px;
+  margin: 22px 0 15px;
+}
+
+.option h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.option p {
+  color: #91aabd;
+  font-size: 11px;
+  margin-top: 8px;
+  line-height: 1.8;
+}
+
+.option .arrow {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  color: #b7d7eb;
+  font-size: 22px;
+}
+
+/* PAGES */
+
+.subpage {
+  display: none;
+  min-height: 80vh;
+  padding: 85px 0 100px;
+  animation: appear .6s ease;
+}
+
+.subpage.active { display: block; }
+
+.back {
+  background: none;
+  border: none;
+  color: #b7d5e9;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 38px;
+}
+
+.back:hover { color: white; }
+
+/* ADMINS */
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 24px;
+  margin-top: 45px;
+}
+
+.admin-card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  padding: 30px;
+  transition: .3s;
+}
+
+.admin-card:hover {
+  border-color: #a8cce4;
+  transform: translateY(-5px);
+}
+
+.admin-photo {
+  width: 100%;
+  height: 235px;
+  background:
+    radial-gradient(circle at 50% 40%,#52738d,#152d42 70%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.admin-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-photo span {
+  font-size: 65px;
+  color: #d4e9f8;
+}
+
+.role {
+  color: #9bbbd2;
+  letter-spacing: 3px;
+  font-size: 9px;
+}
+
+.admin-card h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 34px;
+  font-weight: 500;
+  margin: 9px 0;
+}
+
+.admin-bio {
+  font-size: 12px;
+  line-height: 2;
+  color: #a4bacb;
+}
+
+.details {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 15px;
+}
+
+.details p {
+  font-size: 11px;
+  color: #a8bfd0;
+  margin: 10px 0;
+}
+
+.details strong { color: #e0f0fa; }
+
+/* WORKS */
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.task {
+  border: 1px solid var(--line);
+  background: var(--glass);
+  padding: 25px;
+  cursor: pointer;
+  transition: .3s;
+  color: white;
+  text-align: left;
+}
+
+.task:hover {
+  border-color: #b5d8ed;
+  transform: translateY(-5px);
+}
+
+.task small {
+  color: #8eabc1;
+  letter-spacing: 2px;
+  font-size: 9px;
+}
+
+.task h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 27px;
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.task p {
+  color: #a1b8c9;
+  font-size: 11px;
+}
+
+.task span {
+  display: block;
+  color: #c6e2f4;
+  margin-top: 22px;
+  font-size: 11px;
+}
+
+.gallery-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-top: 45px;
+  margin-bottom: 25px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.work-card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: .3s;
+}
+
+.work-card:hover { transform: translateY(-5px); }
+
+.work-image {
+  height: 230px;
+  background: linear-gradient(145deg,#193a53,#0c1d2d);
+  overflow: hidden;
+}
+
+.work-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.work-card:hover img { transform: scale(1.06); }
+
+.work-image .empty-image {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 45px;
+  color: #b6d7ed;
+}
+
+.work-info { padding: 16px; }
+
+.work-info h4 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.work-info p {
+  font-size: 10px;
+  color: #9db4c6;
+  margin-top: 6px;
+}
+
+/* EVENTS */
+
+.event-feature {
+  margin-top: 45px;
+  min-height: 370px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(90deg,rgba(5,17,29,.95),rgba(8,25,41,.5)),
+    radial-gradient(circle at 80% 45%,#507c9a,#10283d 60%);
+  display: flex;
+  align-items: center;
+  padding: 45px;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-feature::after {
+  content: "❄";
+  position: absolute;
+  right: 6%;
+  font-size: 200px;
+  color: rgba(227,243,255,.12);
+}
+
+.event-info {
+  max-width: 540px;
+  position: relative;
+  z-index: 2;
+}
+
+.event-label {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #c0e0f5;
+}
+
+.event-info h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(45px,8vw,75px);
+  font-weight: 400;
+  line-height: 1;
+  margin: 20px 0;
+}
+
+.event-info p {
+  font-size: 12px;
+  color: #c0d1df;
+  line-height: 2;
+}
+
+.event-meta {
+  display: flex;
+  gap: 20px;
+  margin-top: 25px;
+  color: #d7ebf8;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.news-title {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 34px;
+  margin: 65px 0 20px;
+  font-weight: 500;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+}
+
+.news-card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  padding: 25px;
+}
+
+.news-card small {
+  color: #92b3ca;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.news-card h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 27px;
+  font-weight: 500;
+  margin: 13px 0;
+}
+
+.news-card p {
+  color: #a4b8c8;
+  font-size: 11px;
+  line-height: 2;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 45px 5%;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: #071321;
+}
+
+footer h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-weight: 400;
+  font-size: 30px;
+  letter-spacing: 3px;
+}
+
+footer p {
+  color: #829bad;
+  font-size: 10px;
+  margin-top: 10px;
+  line-height: 2;
+}
+
+footer .footer-symbol {
+  font-size: 20px;
+  color: #b7d9ee;
+  margin: 15px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+  .navbar { min-height: 68px; }
+
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    background: #0b1c2c;
+    padding: 20px;
+    display: none;
+    flex-direction: column;
+    gap: 22px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .hero { min-height: 520px; }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 65px 0;
+  }
+
+  .intro-art { min-height: 230px; }
+
+  .option-grid { grid-template-columns: 1fr; }
+
+  .option { min-height: 190px; }
+
+  .admin-grid { grid-template-columns: 1fr; }
+
+  .task-grid { grid-template-columns: 1fr; }
+
+  .gallery-grid { grid-template-columns: repeat(2,1fr); }
+
+  .work-image { height: 180px; }
+
+  .event-feature { padding: 30px 22px; }
+
+  .news-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:420px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .work-image { height: 240px; }
+  .hero h1 { font-size: 59px; }
+}
+  /* ADMIN PHOTO SIZE FIX */
+.admin-photo {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+}
+
+.admin-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    max-width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+
+<!-- OPENING -->
+
+<div id="opening">
+  <div class="open-content">
+    <div class="logo">❄</div>
+    <h1>Virelette</h1>
+    <p>WINTER EDITING COMMUNITY</p>
+    <button class="enter-btn" onclick="enterSite()">
+      ENTER THE WORLD
+    </button>
+    <p style="margin-top:25px;letter-spacing:2px;font-size:9px">
+      A LITTLE WORLD OF CREATIVITY
+    </p>
+  </div>
+</div>
+
+<main id="main">
+
+<header>
+  <nav class="navbar">
+    <div class="brand">Virelette<span>.</span></div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><button class="active" onclick="goHome()">HOME</button></li>
+      <li><button onclick="openPage('admins')">ADMIN</button></li>
+      <li><button onclick="openPage('works')">KARYA</button></li>
+      <li><button onclick="openPage('events')">EVENT</button></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HOME -->
+
+<div id="home">
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow">❄ Welcome to our little world</div>
+
+    <h1>Virelette<br><span>Editing.</span></h1>
+
+    <p class="hero-text">
+      Selamat datang di ruang informasi Virelette!
+      Di sini, Snowies dapat menemukan berbagai informasi
+      penting, mulai dari pembagian tugas, pengumuman,
+      kegiatan, hingga hal-hal lainnya yang berkaitan
+      dengan Virelette.
+    </p>
+
+    <div class="hero-bottom">
+      <button onclick="document.getElementById('introduction').scrollIntoView({behavior:'smooth'})">
+        DISCOVER MORE
+      </button>
+      <span>Where creativity meets winter.</span>
+    </div>
+  </div>
+</section>
+
+<section class="container intro" id="introduction">
+  <div class="intro-art">
+    <span>❄</span>
+  </div>
+
+  <div class="intro-text">
+    <div class="eyebrow">01 — About us</div>
+    <h2>A place for<br>every creation.</h2>
+    <p>
+      Virelette Editing merupakan ruang bagi para editor
+      untuk berkarya, berkembang, dan saling mengenal
+      melalui kreativitas. Setiap karya memiliki cerita,
+      setiap proses memiliki makna, dan setiap Snowies
+      menjadi bagian dari perjalanan ini.
+      <br><br>
+      Melalui ruang informasi ini, kami berharap seluruh
+      Snowies dapat mengikuti perkembangan kegiatan,
+      mengenal para pengurus, serta menikmati setiap
+      karya dan event yang diselenggarakan.
+    </p>
+    <div class="signature">With love, Virelette.</div>
+  </div>
+</section>
+
+<section class="options-section">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">02 — Explore Virelette</div>
+      <h2 class="section-title">Discover Our World</h2>
+      <p class="section-desc" style="margin:auto">
+        Temukan informasi yang ingin kamu ketahui
+        melalui beberapa ruang berikut.
+      </p>
+    </div>
+
+    <div class="option-grid">
+
+      <button class="option" onclick="openPage('admins')">
+        <span class="number">01 / INFORMATION</span>
+        <span class="symbol">♙</span>
+        <h3>Admin & Pengurus</h3>
+        <p>Kenali orang-orang di balik perjalanan Virelette.</p>
+        <span class="arrow">↗</span>
+      </button>
+
+      <button class="option" onclick="openPage('works')">
+        <span class="number">02 / CREATIONS</span>
+        <span class="symbol">✧</span>
+        <h3>Our Works</h3>
+        <p>Jelajahi tugas dan kumpulan karya para Snowies.</p>
+        <span class="arrow">↗</span>
+      </button>
+
+      <button class="option" onclick="openPage('events')">
+        <span class="number">03 / ACTIVITIES</span>
+        <span class="symbol">❄</span>
+        <h3>Events & News</h3>
+        <p>Ikuti berita, kegiatan, dan event terbaru Virelette.</p>
+        <span class="arrow">↗</span>
+      </button>
+
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ADMIN PAGE -->
+
+<section class="subpage" id="admins">
+<div class="container">
+  <button class="back" onclick="goHome()">← BACK TO HOME</button>
+
+  <div class="eyebrow">Virelette — Our People</div>
+  <h2 class="section-title">Behind Virelette</h2>
+  <p class="section-desc">
+    Mereka yang menjadi bagian dari pengelolaan
+    dan perjalanan Virelette Editing.
+  </p>
+
+  <div class="admin-grid">
+
+    <!-- ADMIN 1 -->
+    <article class="admin-card">
+      <div class="admin-photo">
+        <img src="assets/Miulette.jpg" alt="Miulette">
+             onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span style="display:none">❄</span>
+      </div>
+
+      <div class="role">ADMINISTRATOR 01</div>
+      <h3>Miulette</h3>
+      <p class="admin-bio">
+        Miulette merupakan salah satu pengurus Virelette yang berperan dalam mengembangkan komunitas dan menjaga jalannya berbagai kegiatan. —INFJ.
+      </p>
+
+      <div class="details">
+        <p><strong>Nama:</strong> miulette roswyn</p>
+        <p><strong>Username:</strong> @itsl0velialyy</p>
+        <p><strong>Posisi:</strong> Founder / Owner</p>
+        <p><strong>Divisi:</strong> Management & coordinat</p>
+        <p><strong>Line:</strong> 07L</p>
+      </div>
+    </article>
+
+    <!-- ADMIN 2 -->
+    <article class="admin-card">
+      <div class="admin-photo">
+        <img src="assets/Virel.jpg"
+             alt="Admin 2"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span style="display:none">✧</span>
+      </div>
+
+      <div class="role">ADMINISTRATOR 02</div>
+      <h3>Virelyn</h3>
+      <p class="admin-bio">
+        Virelyn merupakan bagian dari pengurus Virelette yang berfokus pada pengelolaan, perencanaan, serta pengembangan komunitas.—INTJ.
+      </p>
+
+      <div class="details">
+        <p><strong>Nama:</strong> Vàlmônt Virélyn Àēvrên Vâle L'Rêynë</p>
+        <p><strong>Username:</strong> @Cel0nnnnn (pinterest)</p>
+        <p><strong>Posisi:</strong> Co-Founder / Owner</p>
+        <p><strong>Divisi:</strong> Management & creative team </p>
+        <p><strong>Line:</strong> 11L</p>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+
+<!-- WORKS PAGE -->
+
+<section class="subpage" id="works">
+<div class="container">
+  <button class="back" onclick="goHome()">← BACK TO HOME</button>
+
+  <div id="taskList">
+    <div class="eyebrow">Virelette — Gallery</div>
+    <h2 class="section-title">A Collection of Works.</h2>
+    <p class="section-desc">
+      Setiap tugas menyimpan cerita dan kreativitas
+      dari para Snowies. Pilih salah satu koleksi
+      untuk melihat hasil karya mereka.
+    </p>
+
+    <div class="task-grid" id="taskGrid"></div>
+  </div>
+
+  <div id="galleryPage" style="display:none">
+    <button class="back" onclick="showTasks()">← BACK TO TASKS</button>
+
+    <div class="eyebrow">Virelette — Member Creations</div>
+    <h2 class="section-title" id="galleryTitle">Task Gallery</h2>
+    <p class="section-desc" id="galleryDate"></p>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+
+</div>
+</section>
+
+<!-- EVENT PAGE -->
+
+<section class="subpage" id="events">
+<div class="container">
+  <button class="back" onclick="goHome()">← BACK TO HOME</button>
+
+  <div class="eyebrow">Virelette — Bulletin</div>
+  <h2 class="section-title">The Snowy Journal.</h2>
+  <p class="section-desc">
+    Kumpulan informasi, cerita, dan kegiatan
+    yang sedang berlangsung di Virelette Editing.
+  </p>
+
+  <article class="event-feature">
+    <div class="event-info">
+      <div class="event-label">✦ FEATURED EVENT — DECEMBER 2026</div>
+      <h2>Winter<br>Wonderland.</h2>
+      <p>
+        A season of snow, warmth, and creativity.
+        Mari sambut bulan Desember dengan nuansa
+        musim dingin yang penuh keindahan.
+        Waktunya Snowies menuangkan kreativitas
+        dalam balutan warna putih dan biru.
+      </p>
+
+      <div class="event-meta">
+        <span>❄ DECEMBER</span>
+        <span>✧ WINTER THEME</span>
+      </div>
+    </div>
+  </article>
+
+  <h3 class="news-title">Latest Updates & Stories</h3>
+
+  <div class="news-grid">
+
+    <article class="news-card">
+      <small>01 — MONTHLY EVENT</small>
+      <h3>December: Winter Season</h3>
+      <p>
+        Bulan ini Virelette menghadirkan suasana musim
+        dingin sebagai tema kegiatan. Snowies dapat
+        mengeksplorasi berbagai konsep editing dengan
+        nuansa salju, es, dan keindahan musim dingin.
+      </p>
+    </article>
+
+    <article class="news-card">
+      <small>02 — COMMUNITY</small>
+      <h3>A Place for Snowies</h3>
+      <p>
+        Virelette bukan hanya tempat untuk mengumpulkan
+        karya, tetapi juga ruang untuk membangun
+        hubungan, berbagi ide, dan berkembang bersama.
+      </p>
+    </article>
+
+    <article class="news-card">
+      <small>03 — ANNOUNCEMENT</small>
+      <h3>Information Center</h3>
+      <p>
+        Seluruh informasi mengenai pembagian tugas,
+        kegiatan, dan pengumuman dapat ditemukan
+        melalui halaman informasi Virelette.
+      </p>
+    </article>
+
+    <article class="news-card">
+      <small>04 — COMMUNITY NOTE</small>
+      <h3>To All Snowies</h3>
+      <p>
+        Terima kasih telah menjadi bagian dari
+        perjalanan Virelette. Semoga setiap proses
+        menghadirkan pengalaman dan kenangan baru.
+      </p>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<footer>
+  <h2>VIRELETTE EDITING</h2>
+  <div class="footer-symbol">❄ ✧ ❄</div>
+  <p>
+    A little world of creativity and endless possibilities.<br>
+    Made with love for all Snowies.
+  </p>
+  <p style="margin-top:22px;letter-spacing:2px">
+    © 2026 VIRELETTE — ALL RIGHTS RESERVED
+  </p>
+</footer>
+
+</main>
+
+<script>
+
+/* OPENING TRANSITION */
+
+function enterSite() {
+  document.getElementById('opening').classList.add('hide');
+
+  document.getElementById('main').classList.add('show');
+
+  setTimeout(() => {
+    document.getElementById('opening').style.display = 'none';
+  }, 1300);
+}
+
+/* SNOWFALL */
+
+const snow = document.getElementById('snow');
+
+for (let i = 0; i < 55; i++) {
+  const flake = document.createElement('div');
+
+  flake.className = 'flake';
+  flake.textContent = Math.random() > .5 ? '❄' : '·';
+
+  flake.style.left = Math.random() * 100 + '%';
+  flake.style.fontSize = (Math.random() * 10 + 5) + 'px';
+  flake.style.animationDuration = (Math.random() * 15 + 12) + 's';
+  flake.style.animationDelay = (Math.random() * -25) + 's';
+  flake.style.opacity = Math.random() * .45 + .15;
+
+  snow.appendChild(flake);
+}
+
+/* NAVIGATION */
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+function openPage(id) {
+  document.getElementById('home').style.display = 'none';
+
+  document.querySelectorAll('.subpage').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.getElementById('navLinks').classList.remove('open');
+
+  document.querySelectorAll('.nav-links button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goHome() {
+  document.querySelectorAll('.subpage').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('home').style.display = 'block';
+  document.getElementById('navLinks').classList.remove('open');
+
+  document.querySelectorAll('.nav-links button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  document.querySelector('.nav-links button').classList.add('active');
+
+  showTasks();
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* TASK DATA */
+
+/*
+  Untuk menambahkan tugas:
+  Copy satu objek di bawah dan ubah datanya.
+  Foto menggunakan nama file di folder assets.
+*/
+
+const tasks = [
+  {
+    title: "Winter Aesthetic",
+    date: "23 December 2026",
+    category: "MONTHLY TASK",
+    description: "Winter themed editing collection.",
+    works: [
+      {
+        name: "Nama Member 01",
+        image: "assets/karya-1.jpg"
+      },
+      {
+        name: "Nama Member 02",
+        image: "assets/karya-2.jpg"
+      },
+      {
+        name: "Nama Member 03",
+        image: "assets/karya-3.jpg"
+      }
+    ]
+  },
+
+  {
+    title: "Blue Serenity",
+    date: "20 December 2026",
+    category: "WEEKLY TASK",
+    description: "A collection of blue themed creations.",
+    works: [
+      {
+        name: "Nama Member 04",
+        image: "assets/karya-4.jpg"
+      },
+      {
+        name: "Nama Member 05",
+        image: "assets/karya-5.jpg"
+      }
+    ]
+  },
+
+  {
+    title: "Frozen Dreams",
+    date: "15 December 2026",
+    category: "SPECIAL TASK",
+    description: "An artistic journey through winter.",
+    works: [
+      {
+        name: "Nama Member 06",
+        image: "assets/karya-6.jpg"
+      }
+    ]
+  }
+];
+
+/* RENDER TASKS */
+
+const taskGrid = document.getElementById('taskGrid');
+
+function renderTasks() {
+  taskGrid.innerHTML = '';
+
+  tasks.forEach((task,index) => {
+    const card = document.createElement('button');
+
+    card.className = 'task';
+
+    card.innerHTML = `
+      <small>${task.category}</small>
+      <h3>${task.title}</h3>
+      <p>${task.description}</p>
+      <span>◷ ${task.date}</span>
+      <span>VIEW COLLECTION ↗</span>
+    `;
+
+    card.onclick = () => showGallery(index);
+
+    taskGrid.appendChild(card);
+  });
+}
+
+renderTasks();
+
+/* GALLERY */
+
+function showGallery(index) {
+  const task = tasks[index];
+
+  document.getElementById('taskList').style.display = 'none';
+  document.getElementById('galleryPage').style.display = 'block';
+
+  document.getElementById('galleryTitle').textContent = task.title;
+  document.getElementById('galleryDate').textContent =
+    task.date + ' — ' + task.description;
+
+  const gallery = document.getElementById('galleryGrid');
+
+  gallery.innerHTML = '';
+
+  task.works.forEach(work => {
+    const card = document.createElement('article');
+
+    card.className = 'work-card';
+
+    const img = document.createElement('img');
+    img.src = work.image;
+    img.alt = work.name;
+
+    const imageBox = document.createElement('div');
+    imageBox.className = 'work-image';
+
+    img.onerror = () => {
+      imageBox.innerHTML = '<div class="empty-image">❄</div>';
+    };
+
+    imageBox.appendChild(img);
+
+    const info = document.createElement('div');
+    info.className = 'work-info';
+
+    const name = document.createElement('h4');
+    name.textContent = work.name;
+
+    const caption = document.createElement('p');
+    caption.textContent = 'Virelette Member · Snowies';
+
+    info.append(name,caption);
+    card.append(imageBox,info);
+
+    gallery.appendChild(card);
+  });
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showTasks() {
+  document.getElementById('taskList').style.display = 'block';
+  document.getElementById('galleryPage').style.display = 'none';
+}
+
+</script>
+</body>
+</html>
